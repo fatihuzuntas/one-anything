@@ -57,6 +57,13 @@ test('select step parses target and option', () => {
   assert.throws(() => parseStep('select Size'), /write "select <field> = <option>"/)
 })
 
+test('scroll step parses a named target', () => {
+  assert.deepEqual(parseStep('scroll button "Next item"'), {
+    kind: 'scroll', text: 'scroll button "Next item"', target: { role: 'button', name: 'Next item' },
+  })
+  assert.throws(() => parseStep('scroll'), /target/)
+})
+
 test('loadConfig reads one-anything.json and explains a missing or broken file', () => {
   const dir = mkdtempSync(join(tmpdir(), 'one-anything-config-'))
   try {

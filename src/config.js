@@ -43,7 +43,7 @@ export function parseStep(text) {
   const [, verb, typed = ''] = text.trimStart().match(/^(\S+)\s*(.*)$/) ?? []
   const rest = typed.trim()
   if (verb === 'open') return { kind: 'open', text, path: path(rest, `"${text}"`) }
-  if (['click', 'double-click', 'hover'].includes(verb)) return { kind: verb, text, target: target(rest) }
+  if (['click', 'double-click', 'hover', 'scroll'].includes(verb)) return { kind: verb, text, target: target(rest) }
   if (verb === 'type') {
     const at = typed.indexOf(' = ')
     if (at < 1) throw new Error(`write "type <field> = <text>", not ${JSON.stringify(text)}`)
@@ -64,7 +64,7 @@ export function parseStep(text) {
     if (!(ms >= 0 && ms <= 30_000)) throw new Error('write "wait 500ms" or "wait 2s", at most 30 s')
     return { kind: 'wait', text, ms }
   }
-  throw new Error(`unknown step ${JSON.stringify(text)}. Steps: open, click, double-click, hover, type, press, select, wait`)
+  throw new Error(`unknown step ${JSON.stringify(text)}. Steps: open, click, double-click, hover, scroll, type, press, select, wait`)
 }
 
 /** Check a parsed config strictly and fill in defaults. */

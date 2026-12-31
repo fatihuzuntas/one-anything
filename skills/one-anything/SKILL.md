@@ -73,6 +73,7 @@ An `accept` entry is `{ "where", "what", "was", "now", "why" }` and must match a
 | `double-click <target>` | double-click, for example to edit an item |
 | `select <target> = <option>` | choose an option in a native `<select>`, by its text |
 | `hover <target>` | move the pointer there, for controls shown only on hover |
+| `scroll <target>` | bring it into view without moving the pointer, for parts that react to scrolling |
 | `type <target> = <text>` | focus a field and type; spaces after `= ` are typed too |
 | `press <key>` | Enter, Tab, Escape, Backspace, Delete, Space, arrows, Home, End, PageUp, PageDown or one character |
 | `wait 500ms`, `wait 2s` | wait, at most 30 s; prefer none, each step already waits until the page settles (timeouts up to 1 s included); add one for updates driven by longer timers or intervals |

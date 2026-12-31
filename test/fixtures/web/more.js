@@ -152,6 +152,8 @@ addEventListener('beforeunload', (e) => { e.preventDefault(); e.returnValue = ''
 /** Serve one of the pages above, or return false. */
 export function more(path, { port, fault, origin, res, state }) {
   const routes = {
+    '/scroll': () => page('Scroll', `<p id="status">At top</p><button style="margin-top:2000px">Next item</button>
+      <script>addEventListener('scroll', () => { document.querySelector('#status').textContent = 'Scrolled' })</script>`),
     '/widgets': () => widgets(fault),
     '/frame': () => page('Pay', `<h2>Card details</h2><p>Total: 10 USD</p><button>${fault === 'button in the frame renamed' ? 'Submit' : 'Pay'}</button>`),
     '/states': () => states(fault, port),

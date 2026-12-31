@@ -120,6 +120,16 @@ describe('record and check in headless Chrome', { skip, concurrency: true }, () 
     assert.equal(r.code, 0, r.out)
   })
 
+  test('scroll brings a named control into view', async () => {
+    const dir = h.folder({ ...base, routes: [], flows: { scroll: ['open /scroll', 'scroll button "Next item"'] } })
+    const r = await h.call(dir, 'record')
+    assert.equal(r.code, 0, r.out)
+    const screens = readJson(dir, 'recording', 'recording.json').screens
+    assert.ok(screens.at(-1).capture.text.includes('Scrolled'))
+    const checked = await h.call(dir, 'check')
+    assert.equal(checked.code, 0, checked.out)
+  })
+
   test('select names the options when the one asked for is missing', async () => {
     const dir = h.folder({ ...BASE, original: original.url, port: honest.url, routes: [], flows: { pick: ['open /states', 'select Size = XL'] } })
     const r = await h.call(dir, 'record')

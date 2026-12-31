@@ -108,6 +108,9 @@ async function act(page, t, step, base, job) {
     t.loaded = false
     const r = await page.send('Page.navigate', { url: new URL(step.path, base).href })
     if (r.errorText) { t.loaded = true; throw new Error(`Could not open ${step.path}: ${r.errorText}`) }
+  } else if (step.kind === 'scroll') {
+    const backendNodeId = await find(page, step.target, 'scroll')
+    await page.send('DOM.scrollIntoViewIfNeeded', { backendNodeId })
   } else if (step.kind in CLICKS) {
     const at = await pointAt(page, await find(page, step.target, 'click'), step.target.name)
     await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...at })

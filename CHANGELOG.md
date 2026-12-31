@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Two new flow steps: `select <target> = <option>` chooses an option in a native `<select>`, and `scroll <target>` brings something into view without clicking it.
+
 ## 0.2.0 (2026-12-27)
 
 - `record` and `check` can sign in before each route and flow. Set `login` in one-anything.json and supply values through environment variables. Signed-in runs mask those values and omit screenshots.
